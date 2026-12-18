@@ -107,10 +107,10 @@ enum LoopbackVPN {
         set { UserDefaults.standard.set(newValue, forKey: "vpn.useShortcut") }
     }
 
-    /// True when a VPN interface (utun*) holds an address in the same /16 as the
-    /// target (the AltLoad tunnel: interface 10.7.0.10, peer 10.7.0.1).
+    /// Check the route to the target. A VPN can reflect it from a different subnet.
+    /// LoopbackCheck and the device handshake still verify actual connectivity.
     static var isActive: Bool {
-        let prefix = targetIP.split(separator: ".").prefix(2).joined(separator: ".") + "."
+        guard let source = routeSource(to: targetIP) else { return false }
         var head: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&head) == 0, let first = head else { return false }
         defer { freeifaddrs(head) }
@@ -124,14 +124,34 @@ enum LoopbackVPN {
                   addr.pointee.sa_family == sa_family_t(AF_INET),
                   (entry.pointee.ifa_flags & UInt32(IFF_UP)) != 0 else { continue }
 
-            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-            if getnameinfo(addr, socklen_t(addr.pointee.sa_len), &host, socklen_t(host.count),
-                           nil, 0, NI_NUMERICHOST) == 0,
-               String(cString: host).hasPrefix(prefix) {
-                return true
+            let local = addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) {
+                $0.pointee.sin_addr.s_addr
             }
+            if local == source { return true }
         }
         return false
+    }
+
+    /// UDP connect selects the local source address without sending a datagram.
+    /// Never treat an unrelated, active utun as evidence of a route to this host.
+    private static func routeSource(to host: String) -> in_addr_t? {
+        var address = sockaddr_in()
+        address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_port = UInt16(49152).bigEndian
+        guard inet_pton(AF_INET, host, &address.sin_addr) == 1 else { return nil }
+
+        let fd = socket(AF_INET, SOCK_DGRAM, 0)
+        guard fd >= 0 else { return nil }
+        defer { close(fd) }
+        var size = socklen_t(MemoryLayout<sockaddr_in>.size)
+        let selected = withUnsafeMutablePointer(to: &address) { pointer in
+            pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                connect(fd, $0, size) == 0 && getsockname(fd, $0, &size) == 0
+            }
+        }
+        guard selected, address.sin_addr.s_addr != INADDR_ANY else { return nil }
+        return address.sin_addr.s_addr
     }
 
     /// "Turn On VPN" once it has been set up, "Set Up VPN" before.

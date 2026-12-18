@@ -1,3 +1,5 @@
+> **这是 [mirazbakis 制作的 AltLoad](https://github.com/mirazbakis/AltLoad) 的非官方个人修改版。** VPN 检测按回环目标的实际路由判断，允许虚拟网卡使用不同网段。
+
 <div align="center">
 
 <img src="docs/assets/logo.svg" width="120" height="120" alt="AltLoad">

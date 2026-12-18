@@ -1,3 +1,5 @@
+> **Unofficial personal fork of [AltLoad by mirazbakis](https://github.com/mirazbakis/AltLoad).** VPN detection checks the route to the loopback target without requiring a matching subnet.
+
 <div align="center">
 
 <img src="docs/assets/logo.svg" width="120" height="120" alt="AltLoad">
