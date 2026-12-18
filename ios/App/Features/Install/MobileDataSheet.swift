@@ -31,7 +31,7 @@ struct MobileDataSheet: View {
                 ProgressView()
                 Spacer()
                 if link.step != .connecting {
-                    GlassActionButton(title: "I've Done This", prominent: true) { link.goOn() }
+                    GlassActionButton(title: LocalizedStringKey(String(localized: "I've Done This", table: "MobileData")), prominent: true) { link.goOn() }
                 }
                 Button(String(localized: "Cancel")) { link.cancel() }
                     .foregroundStyle(Aurora.secondaryText)
@@ -54,16 +54,16 @@ struct MobileDataSheet: View {
 
     private var title: String {
         switch link.step {
-        case .turnOn, nil: String(localized: "Turn on Airplane Mode")
-        case .connecting: String(localized: "Connecting…")
-        case .turnOff: String(localized: "Turn off Airplane Mode")
+        case .turnOn, nil: String(localized: "Turn on Airplane Mode", table: "MobileData")
+        case .connecting: String(localized: "Connecting…", table: "MobileData")
+        case .turnOff: String(localized: "Turn off Airplane Mode", table: "MobileData")
         }
     }
 
     private var detail: String {
         switch link.step {
-        case .turnOn, nil: String(localized: "You're on mobile data, where iOS only lets AltLoad connect in Airplane Mode. Open Control Center, turn it on, and leave the VPN connected.")
-        case .connecting: String(localized: "Keep Airplane Mode on.")
+        case .turnOn, nil: String(localized: "Open Control Center and turn on Airplane Mode. Keep the VPN connected. You can disable this guide in Settings › VPN.", table: "MobileData")
+        case .connecting: String(localized: "Keep Airplane Mode on.", table: "MobileData")
         case .turnOff: String(localized: "AltLoad is connected. Turn mobile data back on to go on. Leave the VPN connected.")
         }
     }

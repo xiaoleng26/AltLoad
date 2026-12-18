@@ -216,7 +216,7 @@ The request protocol and the script functions are the ones the [StikDebug](https
 
 ## Reaching the iPhone without Wi-Fi
 
-On mobile data without Wi-Fi, iOS refuses new connections to remotepairingd. In Airplane Mode it takes them, and a tunnel opened then keeps working once mobile data is back. `MobileDataLink.swift` walks the user through that once and has the core keep the tunnel (`altload_keep_tunnel` in `core/src/install/tunnel.rs`), on a runtime of its own so it outlives the call. Later calls reuse it while it answers; it's dropped when Wi-Fi comes back. Automatic refreshes can't ask, so they wait for Wi-Fi.
+Without Wi-Fi, installs and refreshes try the normal paired connection over the loopback VPN. The core checks any retained tunnel before opening a new one. Some devices refuse new connections on mobile data. Settings › VPN offers an optional Airplane Mode guide for foreground operations. It keeps a working tunnel open when mobile data returns. Background operations never show the guide and still require a working tunnel.
 
 A pairing file with a lockdown record (from a computer) is a second route below iOS 26.4. From 26.4 lockdownd hangs up on connections through a loopback VPN.
 

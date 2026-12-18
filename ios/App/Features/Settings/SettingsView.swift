@@ -21,6 +21,7 @@ struct SettingsView: View {
     @State private var vpnActive = LoopbackVPN.isActive
     @State private var checkingLoopback = false
     @State private var loopback: LoopbackCheck.Result?
+    @AppStorage(MobileDataLink.guideKey) private var mobileDataGuide = false
     @AppStorage(PauseForVPN.defaultsKey) private var pausesForVPN = false
     @State private var showSignIn = false
     @State private var anisetteReset = false
@@ -426,6 +427,9 @@ struct SettingsView: View {
                     footnote(loopback.detail)
                 }
             }
+            Toggle(String(localized: "Airplane Mode guide on mobile data", table: "MobileData"), systemImage: "airplane", isOn: $mobileDataGuide)
+                .frame(minHeight: 44)
+            footnote(String(localized: "Leave off to connect directly over 4G or 5G. If the device refuses the connection, enable this guide and retry in AltLoad. Background refresh never opens the guide.", table: "MobileData"))
             Toggle(String(localized: "Pause to switch VPNs"), systemImage: "arrow.left.arrow.right", isOn: $pausesForVPN)
                 .frame(minHeight: 44)
             footnote(String(localized: "For when you need another VPN to reach Apple. AltLoad does everything from Apple first, then waits while you switch to its tunnel. Automatic refreshes don't pause."))

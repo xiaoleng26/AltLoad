@@ -51,8 +51,8 @@ async fn kept(pairing_file_path: &str) -> Option<Tunnel> {
 }
 
 /// Opens a tunnel (from config, as `altload_device_run` does) that later calls reuse
-/// until `altload_drop_tunnel` or until it stops answering. On mobile data iOS only
-/// takes new ones in Airplane Mode, but one opened then lives on. Blocking.
+/// until `altload_drop_tunnel` or until it stops answering. Used by the optional
+/// Airplane Mode guide when a direct mobile data connection fails. Blocking.
 /// Returns 0, or 1 with an error message in `*out_error`.
 #[no_mangle]
 pub unsafe extern "C" fn altload_keep_tunnel(config: *const AltLoadInstallConfig, out_error: *mut *mut c_char) -> i32 {
@@ -305,7 +305,7 @@ const TUNNEL_STEPS: &str = "Try these in order:\n\
     3. Check that Developer Mode is on (Settings › Privacy & Security).\n\
     4. Close AltLoad from the app switcher and open it again.\n\
     5. If it still fails, create a new pairing file in the Pair tab.\n\
-    6. On mobile data, AltLoad has to connect in Airplane Mode first. Start again and follow its steps.";
+    6. On mobile data, try Wi-Fi or enable the Airplane Mode guide in Settings > VPN and retry.";
 
 /// What to try when the iPhone rejects the pairing file.
 const REPAIR_STEPS: &str = "Try these in order:\n\

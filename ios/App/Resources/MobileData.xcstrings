@@ -1,0 +1,200 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Finish the mobile data guide before starting another connection.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先完成蜂窝网络连接引导，再尝试新连接。"
+          }
+        }
+      }
+    },
+    "The device tunnel failed on mobile data. Try Wi-Fi or enable the Airplane Mode guide in Settings › VPN.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蜂窝网络下无法建立设备隧道。请连接 Wi-Fi，或在“设置 › VPN”中开启飞行模式引导。"
+          }
+        }
+      }
+    },
+    "Airplane Mode guide on mobile data": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蜂窝网络飞行模式引导"
+          }
+        }
+      }
+    },
+    "Leave off to connect directly over 4G or 5G. If the device refuses the connection, enable this guide and retry in AltLoad. Background refresh never opens the guide.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认通过 4G 或 5G 直接尝试连接。若设备拒绝连接，可开启此引导后在 AltLoad 中重试。后台续签不会弹出引导。"
+          }
+        }
+      }
+    },
+    "Turn on Airplane Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uçak Modu'nu açın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开飞行模式"
+          }
+        }
+      }
+    },
+    "Turn off Airplane Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uçak Modu'nu kapatın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭飞行模式"
+          }
+        }
+      }
+    },
+    "Keep Airplane Mode on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uçak Modu'nu açık tutun."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保持飞行模式开启。"
+          }
+        }
+      }
+    },
+    "I've Done This": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu Yaptım"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成，继续"
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlanılıyor…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接…"
+          }
+        }
+      }
+    },
+    "Open Control Center and turn on Airplane Mode. Keep the VPN connected. You can disable this guide in Settings › VPN.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du nutzt mobile Daten. Dort lässt iOS AltLoad nur im Flugmodus verbinden. Öffne das Kontrollzentrum, schalte den Flugmodus ein und lass das VPN verbunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás con datos móviles, y ahí iOS solo deja que AltLoad se conecte en Modo Avión. Abre el Centro de control, actívalo y deja la VPN conectada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu es en données mobiles, et là iOS ne laisse AltLoad se connecter qu'en mode Avion. Ouvre le Centre de contrôle, active-le et laisse le VPN connecté."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei sui dati mobili, dove iOS permette ad AltLoad di connettersi solo in Modalità aereo. Apri il Centro di Controllo, attivala e lascia la VPN connessa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モバイルデータ通信を使っています。この状態では iOS が AltLoad の接続を機内モードでしか許可しません。コントロールセンターを開いて機内モードをオンにし、VPN は接続したままにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모바일 데이터를 쓰고 있어요. 이 상태에서는 iOS가 비행기 모드에서만 AltLoad 연결을 허용해요. 제어 센터를 열어 비행기 모드를 켜고, VPN은 연결된 상태로 두세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está nos dados móveis, e aí o iOS só deixa o AltLoad conectar no Modo Avião. Abra a Central de Controle, ligue o Modo Avião e deixe a VPN conectada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ты на мобильном интернете, а здесь iOS разрешает AltLoad подключаться только в режиме «в самолёте». Открой Пункт управления, включи режим «в самолёте» и оставь VPN подключённым."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobil veri kullanıyorsun. iOS burada AltLoad'ın bağlanmasına yalnızca Uçak Modu'nda izin veriyor. Denetim Merkezi'ni aç, Uçak Modu'nu aç ve VPN bağlı kalsın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在控制中心打开飞行模式，并保持 VPN 连接。你可以在“设置 › VPN”中关闭此引导。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

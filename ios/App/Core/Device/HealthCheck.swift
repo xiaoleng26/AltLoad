@@ -52,7 +52,7 @@ final class HealthCheck: ObservableObject {
         let online = await Self.reachesApple()
         if !online {
             set(.internet, .bad(String(localized: "Apple doesn't answer. Check Wi-Fi or mobile data, and turn off any other VPN.")))
-        } else if MobileDataLink.shared.isNeeded {
+        } else if MobileDataLink.shared.isNeeded && MobileDataLink.shared.guideEnabled {
             set(.internet, .note(String(localized: "You're on mobile data. Installs ask you to turn on Airplane Mode for a moment. Wi-Fi skips that.")))
         } else {
             set(.internet, .good)
@@ -99,13 +99,12 @@ final class HealthCheck: ObservableObject {
             }
         } catch {
             skip(.developerMode)
-            if MobileDataLink.shared.isNeeded {
-                set(.iPhone, .note(String(localized: "Can't be checked on mobile data. Join Wi-Fi to check it.")))
-                return
-            }
             let message = error.localizedDescription
             if message.contains("no longer accepts the pairing file") {
                 set(.iPhone, .bad(String(localized: "This iPhone doesn't know the pairing any more. Pair again.")), fix: .pair)
+            } else if MobileDataLink.shared.isNeeded && message.contains("Couldn't open a tunnel") {
+                set(.iPhone, .bad(String(localized: "The device tunnel failed on mobile data. Try Wi-Fi or enable the Airplane Mode guide in Settings › VPN.", table: "MobileData")))
+                AppLog.shared.error(.vpn, "Mobile data: \(message.components(separatedBy: "\n").first ?? message)")
             } else {
                 // The steps after the first line are for an error on its own; here the checks are the steps.
                 set(.iPhone, .bad(String(localized: "The tunnel works, but this iPhone refuses the connection. Check that Developer Mode is on in iOS Settings › Privacy & Security. If it is, restart the iPhone.")))

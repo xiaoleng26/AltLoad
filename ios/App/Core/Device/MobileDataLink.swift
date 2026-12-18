@@ -2,13 +2,14 @@ import AltLoadFFI
 import Foundation
 import Network
 
-/// The tunnel to this iPhone on mobile data. Without Wi-Fi, iOS refuses new tunnels
-/// while mobile data is on, but takes them in Airplane Mode, and one opened then goes
-/// on working once mobile data is back. So the user is walked through Airplane Mode
-/// once, and the tunnel opened there is kept for everything after.
+/// Optional recovery for devices that refuse new tunnels over mobile data.
+/// Normally the core reuses a live tunnel or opens one with the saved pairing.
 @MainActor
 final class MobileDataLink: ObservableObject {
     static let shared = MobileDataLink()
+
+    static let guideKey = "vpn.mobileDataAirplaneGuide"
+    var guideEnabled: Bool { UserDefaults.standard.bool(forKey: Self.guideKey) }
 
     enum Step: Equatable {
         case turnOn
@@ -67,20 +68,20 @@ final class MobileDataLink: ObservableObject {
     /// A network to open tunnels on, as far as AltLoad can tell.
     private var hasLocalNetwork: Bool { NetworkStatus.hasLocalNetwork && !doubtsLocalNetwork }
 
-    /// Mobile data without Wi-Fi: new tunnels are refused.
+    /// Network state only. The device handshake decides whether a tunnel works.
     var isNeeded: Bool { !hasLocalNetwork && cellularOn }
 
     /// After iOS refused the tunnel: whether that may be because what looked like Wi-Fi
     /// isn't, so the Airplane Mode steps are worth a try. True at most once per network.
     func shouldDoubtLocalNetwork(after message: String) -> Bool {
-        guard cellularOn, hasLocalNetwork, !wifiJoined,
+        guard guideEnabled, cellularOn, hasLocalNetwork, !wifiJoined,
               message.contains("Connection refused") || message.contains("nothing answered") else { return false }
         doubtsLocalNetwork = true
         AppLog.shared.info(.vpn, "The tunnel was refused on a network that isn't Wi-Fi; trying the mobile data steps")
         return true
     }
 
-    /// For the log: iOS refuses tunnels on mobile data, so a failed one needs this.
+    /// Include the network state when diagnosing failed connections.
     var summary: String {
         let network = wifiJoined ? "Wi-Fi" : NetworkStatus.hasLocalNetwork ? "a local network that isn't Wi-Fi" : "no Wi-Fi"
         return "\(network)\(doubtsLocalNetwork ? " (treated as none)" : ""), mobile data \(cellularOn ? "on" : "off")"
@@ -94,23 +95,29 @@ final class MobileDataLink: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .cancelled: String(localized: "Cancelled.")
-            case .notInteractive: String(localized: "On mobile data, AltLoad can only connect while you're using it. Join Wi-Fi, or start this in AltLoad.")
+            case .notInteractive: String(localized: "Finish the mobile data guide before starting another connection.", table: "MobileData")
             case .failed(let message): message
             }
         }
     }
 
-    /// Makes sure a tunnel can be used: does nothing on Wi-Fi or when the kept one still
-    /// answers, and otherwise walks through Airplane Mode. `interactive` is false for
-    /// what nobody is there to answer.
+    /// Only prepare the optional recovery session here. Returning hands control
+    /// to the normal device operation, including VPN, pairing and tunnel checks.
     func ensure(pairingPath: String, interactive: Bool) async throws {
         guard isNeeded else { return }
+        guard step == nil else { throw LinkError.notInteractive }
+        guard interactive, guideEnabled else {
+            AppLog.shared.info(.vpn, "Mobile data: trying the paired device without changing network settings")
+            return
+        }
         if kept {
             let alive = await Self.onQueue { pairingPath.withCString { altload_tunnel_is_kept($0) } }
             if alive { return }
             kept = false
         }
-        guard interactive, step == nil else { throw LinkError.notInteractive }
+        // The network or another foreground request may have changed while awaiting the probe.
+        guard isNeeded, guideEnabled else { return }
+        guard step == nil else { throw LinkError.notInteractive }
 
         AppLog.shared.info(.vpn, "Mobile data: asking for Airplane Mode")
         cancelled = false

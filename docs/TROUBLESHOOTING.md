@@ -81,7 +81,7 @@ Trust your Apple ID in **Settings › General › VPN & Device Management**. If 
 
 ## Mobile data
 
-Without Wi-Fi, iOS only lets AltLoad connect in Airplane Mode. Follow AltLoad's steps: turn Airplane Mode on with the AltLoad tunnel on, wait for it to connect, then turn mobile data back on. Wi-Fi needs none of this.
+Keep the loopback VPN connected on mobile data. If the device refuses to open a tunnel, join Wi-Fi or enable the Airplane Mode guide in Settings › VPN and retry in the foreground. Follow the prompts to restore mobile data after the tunnel opens. You can turn the guide back off afterwards.
 
 ## altpair
 
